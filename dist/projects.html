@@ -1,44 +1,59 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Software, systems, and AI/ML projects by Utsaw Kumar." />
-    <meta name="theme-color" content="#0b5cab" />
+    <meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0c0b" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <title>Projects | Utsaw Kumar</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5cab'/%3E%3Cpath d='M15 18v19c0 8 5 12 13 12s13-4 13-12V18h-8v19c0 3-1 5-5 5s-5-2-5-5V18h-8Zm28 0v31h8V18h-8Z' fill='white'/%3E%3C/svg%3E" />
+    <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111311'/%3E%3Ccircle cx='18' cy='20' r='5' fill='%23c8ff3e'/%3E%3Ccircle cx='46' cy='22' r='5' fill='%23ecebe4'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23ff5a1f'/%3E%3Cpath d='M18 20 46 22 32 46Z' fill='none' stroke='%23ecebe4' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
     <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body id="top" data-page="projects">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="nav-shell">
-        <a class="brand" href="index.html" aria-label="Utsaw Kumar home"><span class="brand-mark">UK</span><span>Utsaw Kumar</span></a>
-        <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-button><span></span><span></span><span></span></button>
+        <a class="brand" href="index.html" aria-label="Utsaw Kumar home"><span class="brand-dot" aria-hidden="true"></span><span>utsaw<span class="brand-sep">.</span>kumar</span><span class="brand-caret" aria-hidden="true">_</span></a>
         <nav class="site-nav" aria-label="Primary navigation" data-nav>
-          <a href="index.html#expertise">Expertise</a>
-          <a class="active" href="projects.html">Projects</a>
-          <a href="index.html#experience">Experience</a>
-          <a href="index.html#about">About</a>
-          <a class="nav-contact" href="index.html#contact">Contact</a>
+          <a href="index.html#expertise"><span class="nav-no">01</span>Expertise</a>
+          <a class="active" aria-current="page" href="projects.html"><span class="nav-no">02</span>Projects</a>
+          <a href="index.html#experience"><span class="nav-no">03</span>Experience</a>
+          <a href="index.html#about"><span class="nav-no">04</span>About</a>
+          <a class="nav-contact" href="index.html#contact">Say hello</a>
         </nav>
+        <div class="nav-tools">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
+          </button>
+          <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-button><span></span><span></span></button>
+        </div>
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="projects-hero page-shell">
-        <p class="eyebrow">Projects</p>
-        <h1>Things I’ve built and investigated.</h1>
-        <p>Projects from my resume spanning full-stack development, systems, networking, computer architecture, and AI research.</p>
+        <p class="eyebrow reveal"><span>[02]</span> Projects</p>
+        <h1 class="reveal">Things I’ve <em>built</em> and <em>investigated.</em></h1>
+        <p class="reveal">Projects from my resume spanning full-stack development, systems, networking, computer architecture, and AI research.</p>
       </section>
 
       <section class="projects-section page-shell">
-        <div class="project-filters" role="group" aria-label="Filter projects" id="project-filters">
-          <button class="filter-button active" type="button" data-filter="all">All</button>
-          <button class="filter-button" type="button" data-filter="web">Web & SaaS</button>
-          <button class="filter-button" type="button" data-filter="systems">Systems</button>
-          <button class="filter-button" type="button" data-filter="ai-ml">AI/ML & Research</button>
+        <div class="projects-toolbar">
+          <div class="project-filters" role="group" aria-label="Filter projects" id="project-filters">
+            <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All <span data-count="all"></span></button>
+            <button class="filter-button" type="button" data-filter="web" aria-pressed="false"><i class="dot dot-web"></i>Web &amp; SaaS <span data-count="web"></span></button>
+            <button class="filter-button" type="button" data-filter="systems" aria-pressed="false"><i class="dot dot-systems"></i>Systems <span data-count="systems"></span></button>
+            <button class="filter-button" type="button" data-filter="ai-ml" aria-pressed="false"><i class="dot dot-ai-ml"></i>AI/ML &amp; Research <span data-count="ai-ml"></span></button>
+          </div>
+          <p class="project-count" id="project-count" aria-live="polite"></p>
         </div>
-        <p class="project-count" id="project-count" aria-live="polite"></p>
         <div class="project-grid all-projects" id="all-projects"></div>
       </section>
     </main>
