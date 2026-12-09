@@ -55,10 +55,24 @@
   }
 
   /* ---------- Rendering ---------- */
+  // Text written as "[PLACEHOLDER: ...]" in content.js is shown in a marked style so it is easy to spot.
+  const isPlaceholder = (value) => typeof value === "string" && value.startsWith("[PLACEHOLDER");
+  const text = (value) => isPlaceholder(value) ? `<span class="ph">${escapeHtml(value)}</span>` : escapeHtml(value);
+
+  function mediaSlot(item, variant = "") {
+    const cls = `media-slot${variant ? ` media-${variant}` : ""}`;
+    if (item.media && item.media.src) {
+      return `<figure class="${cls}"><img src="${escapeHtml(item.media.src)}" alt="${escapeHtml(item.media.alt || item.mediaAlt || "")}" loading="lazy" decoding="async" /></figure>`;
+    }
+    return `<figure class="${cls}"><div class="media-placeholder" role="img" aria-label="${escapeHtml(item.mediaAlt || "Image coming soon")}"><span>${escapeHtml(item.mediaPlaceholder || "[PLACEHOLDER: image]")}</span></div></figure>`;
+  }
+
   function projectCard(project, index) {
     const links = [
+      project.caseStudy ? `<a class="case" href="${escapeHtml(project.caseStudy)}">Read case study <span>→</span></a>` : "",
+      project.live ? `<a class="live" href="${escapeHtml(project.live)}" target="_blank" rel="noreferrer"><i aria-hidden="true"></i>Live demo <span>↗</span></a>` : "",
+      !project.live && project.livePlaceholder ? `<span class="ph">${escapeHtml(project.livePlaceholder)}</span>` : "",
       project.github ? `<a href="${escapeHtml(project.github)}" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>` : "",
-      project.live ? `<a class="live" href="${escapeHtml(project.live)}" target="_blank" rel="noreferrer"><i aria-hidden="true"></i>Live project <span>↗</span></a>` : "",
     ].join("");
     const highlights = project.highlights?.length
       ? `<ul class="project-highlights">${project.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
@@ -66,12 +80,33 @@
 
     return `<article class="project-card reveal" data-category="${escapeHtml(project.category)}" style="--i:${index}">
       <div class="project-card-top"><span class="project-no">P/${pad(index + 1)}</span>${project.client ? `<span class="client-tag">Client project</span>` : ""}<span class="project-category"><i class="dot dot-${escapeHtml(project.category)}"></i>${escapeHtml(project.categoryLabel)}</span></div>
+      ${mediaSlot(project)}
       <h3>${escapeHtml(project.title)}</h3>
       <p class="project-date">${escapeHtml(project.date)}</p>
       <p class="project-desc">${escapeHtml(project.description)}</p>
       ${highlights}
       ${tags(project.technologies)}
       <div class="project-links">${links}</div>
+    </article>`;
+  }
+
+  function clientCard(item, index) {
+    const store = item.playStore
+      ? (isPlaceholder(item.playStore) ? `<span class="ph">${escapeHtml(item.playStore)}</span>` : `<a href="${escapeHtml(item.playStore)}" target="_blank" rel="noreferrer">Play Store <span>↗</span></a>`)
+      : "";
+    return `<article class="client-card reveal" style="--i:${index}">
+      ${mediaSlot(item, "phone")}
+      <div class="client-body">
+        <p class="client-meta">C/${pad(index + 1)} · ${escapeHtml(item.client)}</p>
+        <h3>${text(item.title)}</h3>
+        <dl class="client-facts">
+          <div><dt>Need</dt><dd>${text(item.need)}</dd></div>
+          <div><dt>Built</dt><dd>${text(item.built)}</dd></div>
+          <div><dt>Delivered</dt><dd>${text(item.delivered)}</dd></div>
+        </dl>
+        <figure class="client-quote"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“${escapeHtml(item.quote)}”</blockquote><figcaption>Fiverr review</figcaption></figure>
+        <div class="project-links">${store}</div>
+      </div>
     </article>`;
   }
 
@@ -84,14 +119,23 @@
     const featured = document.querySelector("#featured-projects");
     if (featured) featured.innerHTML = data.projects.filter((project) => project.featured).map(projectCard).join("");
 
+    const client = data.clientWork;
+    const trust = document.querySelector("#client-trust");
+    if (trust && client) trust.innerHTML = client.trustLine.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    const clientGrid = document.querySelector("#client-cases");
+    if (clientGrid && client) clientGrid.innerHTML = client.cases.map(clientCard).join("");
+
     const experience = document.querySelector("#experience-list");
     if (experience) {
-      experience.innerHTML = data.experience.map((item) => `<article class="timeline-item"><time>${escapeHtml(item.date)}</time><div><h4>${escapeHtml(item.title)}</h4><p class="org">${escapeHtml(item.organization)}</p><p>${escapeHtml(item.description)}</p></div></article>`).join("");
+      experience.innerHTML = data.experience.map((item) => {
+        const body = item.bullets ? `<ul class="timeline-bullets">${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>` : `<p>${escapeHtml(item.description)}</p>`;
+        return `<article class="timeline-item"><time>${escapeHtml(item.date)}</time><div><h4>${escapeHtml(item.title)}</h4><p class="org">${escapeHtml(item.organization)}</p>${body}</div></article>`;
+      }).join("");
     }
 
     const education = document.querySelector("#education-list");
     if (education) {
-      education.innerHTML = data.education.map((item) => `<article class="timeline-item compact"><time>${escapeHtml(item.date)}</time><div><h4>${escapeHtml(item.title)}</h4><p class="org">${escapeHtml(item.organization)}</p><p class="detail">${escapeHtml(item.detail)}</p></div></article>`).join("");
+      education.innerHTML = data.education.map((item) => `<article class="timeline-item compact"><time>${escapeHtml(item.date)}</time><div><h4>${escapeHtml(item.title)}</h4><p class="org">${escapeHtml(item.organization)}</p><p class="detail">${escapeHtml(item.detail)}</p>${item.notes ? item.notes.map((n) => `<p class="note">${escapeHtml(n)}</p>`).join("") : ""}</div></article>`).join("");
     }
 
     const freelance = data.freelance;
@@ -101,24 +145,39 @@
     }
     const hireServices = document.querySelector("#hire-services");
     if (hireServices && freelance) {
-      hireServices.innerHTML = freelance.services.map((item, i) => `<article class="service-card reveal" style="--i:${i}"><div class="service-top"><span class="service-no">${escapeHtml(item.number)}</span><span class="service-arrow" aria-hidden="true">↗</span></div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p>${tags(item.skills)}</article>`).join("")
-        + (freelance.extra ? `<p class="service-extra reveal">${escapeHtml(freelance.extra)}</p>` : "");
+      hireServices.innerHTML = freelance.services.map((item, i) => `<article class="service-card reveal" style="--i:${i}"><div class="service-top"><span class="service-no">${escapeHtml(item.number)}</span><span class="service-arrow" aria-hidden="true">↗</span></div><h3>${escapeHtml(item.title)}</h3><p class="service-offer">${escapeHtml(item.offer)}</p><p>${escapeHtml(item.description)}</p>${tags(item.skills)}</article>`).join("")
+        + (freelance.terms ? `<p class="service-extra reveal">${escapeHtml(freelance.terms)}</p>` : "");
     }
-    const hireReviews = document.querySelector("#hire-reviews");
-    if (hireReviews && freelance) {
-      hireReviews.innerHTML = freelance.reviews.map((review, i) => `<figure class="review reveal" style="--i:${i}"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“${escapeHtml(review.quote)}”</blockquote><figcaption>Fiverr client · ${escapeHtml(review.country)}</figcaption></figure>`).join("");
+    const hireReview = document.querySelector("#hire-review");
+    if (hireReview && freelance?.review) {
+      hireReview.innerHTML = `<div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“${escapeHtml(freelance.review.quote)}”</blockquote><figcaption>Fiverr client · ${escapeHtml(freelance.review.country)}</figcaption>`;
+    }
+    const gigs = document.querySelector("#gig-list");
+    if (gigs && freelance?.gigs) {
+      gigs.innerHTML = freelance.gigs.map((gig, i) => {
+        const action = gig.url
+          ? `<a class="gig-order" href="${escapeHtml(gig.url)}" target="_blank" rel="noreferrer">Order on Fiverr <span aria-hidden="true">↗</span></a>`
+          : `<a class="gig-order" href="#contact">Email me to order <span aria-hidden="true">→</span></a>${gig.urlPlaceholder ? `<span class="ph">${escapeHtml(gig.urlPlaceholder)}</span>` : ""}`;
+        return `<article class="gig-card reveal" style="--i:${i}"><div class="gig-top"><span class="gig-no">G/${pad(i + 1)}</span><span class="gig-tag">${escapeHtml(gig.tag)}</span></div><h3>${escapeHtml(gig.title)}</h3><p>${escapeHtml(gig.description)}</p><p class="gig-price">Pricing discussed per project</p><div class="gig-actions">${action}</div></article>`;
+      }).join("");
     }
 
     const skills = document.querySelector("#skills-grid");
     if (skills) skills.innerHTML = data.skillGroups.map((group, i) => `<article class="skill-group reveal" style="--i:${i}"><div class="skill-head"><h3>${escapeHtml(group.title)}</h3><span>${pad(group.items.length)}</span></div>${tags(group.items)}</article>`).join("");
 
     const ticker = document.querySelector("[data-ticker]");
-    if (ticker) {
-      const items = [...new Set(data.skillGroups.flatMap((g) => g.items).concat(data.expertise.flatMap((e) => e.skills)))]
-        .filter((s) => s.length < 26);
-      const row = items.map((s) => `<span>${escapeHtml(s)}</span>`).join("");
+    if (ticker && data.ticker) {
+      const row = data.ticker.map((s) => `<span>${escapeHtml(s)}</span>`).join("");
       ticker.innerHTML = `<div>${row}</div><div>${row}</div>`;
     }
+  }
+
+  // Shows "Book a call" links only once a booking URL is set in content.js.
+  function setupBooking() {
+    const url = data?.freelance?.bookingUrl;
+    document.querySelectorAll("[data-booking]").forEach((link) => {
+      if (url) { link.href = url; link.hidden = false; } else { link.hidden = true; }
+    });
   }
 
   function renderProjects() {
@@ -189,7 +248,7 @@
   }
 
   function setupSpotlight(scope = document) {
-    scope.querySelectorAll(".project-card, .skill-group, .service-card").forEach((card) => {
+    scope.querySelectorAll(".project-card, .skill-group, .service-card, .gig-card, .client-card").forEach((card) => {
       if (card.dataset.spot) return;
       card.dataset.spot = "1";
       card.addEventListener("pointermove", (event) => {
@@ -219,10 +278,10 @@
     if (!el) return;
     const lines = [
       "./p2p-chat --peers 4 --non-blocking",
-      "python evaluate.py  # 0% hallucination",
-      "npm run dev  # morfynx",
+      "python evaluate.py  # 26/27 correct, 0/5 hallucinated",
+      "ask \"How do I report a lost laptop?\"  # p.2, quote verified",
       "solve --steiner --fault-tolerant",
-      "sim-outorder -sched critical-path",
+      "npm run dev  # morfynx",
       "open fiverr.com/sunnyjaiswalwor  # hire me",
     ];
     if (reduceMotion) { el.textContent = lines[0]; return; }
@@ -352,6 +411,7 @@
   if (data && document.body.dataset.page === "projects") renderProjects();
   observeReveals();
   setupSpotlight();
+  setupBooking();
   setupCopy();
   setupTyped();
   setupGraph();
