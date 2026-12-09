@@ -101,3 +101,11 @@ Both resume buttons will automatically use the replacement.
 - `dist/assets/js/content.js` — editable portfolio data
 - `dist/assets/js/app.js` — rendering and filter behavior
 - `dist/assets/css/styles.css` — design and responsive styling
+
+## Theme and design
+
+The site has a light ("paper & ember") and a dark ("phosphor terminal") theme. It follows the visitor's system setting on the first visit; the sun/moon button in the header switches it and remembers the choice.
+
+All colours are CSS variables at the top of `styles.css`: `:root` holds the light theme and `:root[data-theme="dark"]` the dark one. Change `--accent` to recolour the whole site. Fonts are Instrument Serif (headings), Inter Tight (body) and JetBrains Mono (labels), loaded from Google Fonts.
+
+The animated network in the hero is drawn by `setupGraph()` in `app.js`; it pauses off-screen and stays still for visitors who prefer reduced motion.
