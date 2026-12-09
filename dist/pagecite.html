@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Case study: PageCite, a RAG PDF chatbot that verifies every quote word for word against the cited page and says Not found instead of guessing. 96.3% answer accuracy on a 27-question labelled set." />
+    <link rel="canonical" href="https://itsutsaw.vercel.app/pagecite" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Utsaw Kumar" />
+    <meta property="og:url" content="https://itsutsaw.vercel.app/pagecite" />
+    <meta property="og:title" content="PageCite case study | Utsaw Kumar, AI Engineer" />
+    <meta property="og:description" content="A PDF chatbot that verifies every quote against the cited page and says Not found instead of guessing." />
+    <meta property="og:image" content="https://itsutsaw.vercel.app/assets/og/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Utsaw Kumar, AI Engineer: reliable LLM systems, RAG, agents and evals" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PageCite case study | Utsaw Kumar, AI Engineer" />
+    <meta name="twitter:description" content="A PDF chatbot that verifies every quote against the cited page and says Not found instead of guessing." />
+    <meta name="twitter:image" content="https://itsutsaw.vercel.app/assets/og/og-image.png" />
+    <meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0c0b" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <title>PageCite case study | Utsaw Kumar, AI Engineer</title>
+    <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111311'/%3E%3Ccircle cx='18' cy='20' r='5' fill='%23c8ff3e'/%3E%3Ccircle cx='46' cy='22' r='5' fill='%23ecebe4'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23ff5a1f'/%3E%3Cpath d='M18 20 46 22 32 46Z' fill='none' stroke='%23ecebe4' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body id="top" data-page="case-study">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="index.html" aria-label="Utsaw Kumar home"><span class="brand-dot" aria-hidden="true"></span><span>utsaw<span class="brand-sep">.</span>kumar</span><span class="brand-caret" aria-hidden="true">_</span></a>
+        <nav class="site-nav" aria-label="Primary navigation" data-nav>
+          <a href="index.html#expertise"><span class="nav-no">01</span>Expertise</a>
+          <a class="active" href="projects.html"><span class="nav-no">02</span>Projects</a>
+          <a href="index.html#client-work"><span class="nav-no">03</span>Client work</a>
+          <a href="index.html#hire"><span class="nav-no">04</span>Hire me</a>
+          <a href="index.html#experience"><span class="nav-no">05</span>Background</a>
+          <a href="index.html#skills"><span class="nav-no">06</span>Skills</a>
+          <a href="index.html#about"><span class="nav-no">07</span>About</a>
+          <a class="nav-contact" href="index.html#contact"><span class="nav-no">08</span>Contact</a>
+        </nav>
+        <div class="nav-tools">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
+          </button>
+          <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-button><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="case-hero page-shell">
+        <p class="eyebrow reveal"><a class="crumb" href="projects.html">Projects</a> <span>/</span> Case study</p>
+        <h1 class="reveal">PageCite: a PDF chatbot that <em>proves</em> its answers.</h1>
+        <p class="case-lead reveal">Upload a PDF, ask a question, and get a short answer with the exact quote and page it came from. If the quote can’t be found word for word on that page, PageCite says “Not found” instead of guessing.</p>
+        <div class="case-actions reveal">
+          <a class="button button-primary" href="https://chat-from-pdf.streamlit.app/" target="_blank" rel="noreferrer">Try the live demo <span aria-hidden="true">↗</span></a>
+          <a class="button button-ghost" href="https://github.com/itsutsaw/pdf-qa-assistant" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="case-facts reveal">
+          <div><dt>Timeline</dt><dd>Oct – Dec 2026</dd></div>
+          <div><dt>Answer accuracy</dt><dd>96.3%</dd></div>
+          <div><dt>Hallucinations</dt><dd>0/5</dd></div>
+          <div><dt>Offline tests in CI</dt><dd>60</dd></div>
+        </dl>
+        <figure class="media-slot media-wide reveal"><div class="media-placeholder" role="img" aria-label="PageCite answering a question about a PDF, with the verified quote and page number shown under the answer"><span>[PLACEHOLDER: PageCite demo GIF or screenshot]</span></div></figure>
+      </section>
+
+      <article class="case-body page-shell">
+        <section class="case-section reveal" id="problem" aria-labelledby="problem-title">
+          <p class="eyebrow"><span>[01]</span> Problem</p>
+          <div>
+            <h2 id="problem-title">PDF chatbots <em>invent</em> answers and citations.</h2>
+            <p>Ask a typical “chat with your PDF” tool something the document doesn’t cover and it often answers anyway, sometimes with a citation that looks real but doesn’t match the page. When the PDF is the source of truth, a confident wrong answer with a convincing citation is worse than no answer.</p>
+            <p>The goal for PageCite: every answer must come with proof the reader can check, and when there is no proof, the app should say so.</p>
+          </div>
+        </section>
+
+        <section class="case-section reveal" id="approach" aria-labelledby="approach-title">
+          <p class="eyebrow"><span>[02]</span> Approach</p>
+          <div>
+            <h2 id="approach-title">Retrieve, answer, then <em>verify.</em></h2>
+            <p>A standard RAG pipeline with one extra step at the end: nothing reaches the user until its quotes have been checked against the PDF.</p>
+            <figure class="pipeline-figure">
+              <ol class="pipeline" aria-label="PageCite pipeline">
+                <li><span class="step-no">01</span><strong>Parse PDF</strong><small>pypdf extracts text page by page and keeps the page number</small></li>
+                <li><span class="step-no">02</span><strong>Chunk</strong><small>~1,000-character passages with 150 overlap, never crossing a page</small></li>
+                <li><span class="step-no">03</span><strong>Embed &amp; retrieve</strong><small>Gemini embeddings in a FAISS index; top 4 passages per question</small></li>
+                <li><span class="step-no">04</span><strong>Generate</strong><small>Gemini returns JSON: the answer, passage IDs and exact quotes</small></li>
+                <li class="step-verify"><span class="step-no">05</span><strong>Verify quotes</strong><small>Each quote must appear word for word in the cited passage</small></li>
+              </ol>
+              <div class="pipeline-branch">
+                <div class="branch branch-ok"><span class="branch-label">quotes found</span><strong>Answer + page + quote</strong></div>
+                <div class="branch branch-fail"><span class="branch-label">any quote missing</span><strong>“Not found in the document.”</strong></div>
+              </div>
+              <figcaption>Because passages never cross a page boundary, every verified quote maps to exactly one page.</figcaption>
+            </figure>
+            <p>PDF text and questions are treated as untrusted data in the prompt, so instructions hidden inside a PDF are ignored.</p>
+          </div>
+        </section>
+
+        <section class="case-section reveal" id="evaluation" aria-labelledby="evaluation-title">
+          <p class="eyebrow"><span>[03]</span> Evaluation</p>
+          <div>
+            <h2 id="evaluation-title">Measured, <em>not guessed.</em></h2>
+            <h3>How the labelled set was built</h3>
+            <p>I wrote 27 labelled questions for a 13-page handbook (26 passages) generated by a script in the repo. The questions cover five types: factual, paraphrase, exact term, multi-page, and unanswerable. Each question lists the facts a correct answer must contain and the page it should cite, and a test checks that every labelled quote still appears on its expected page.</p>
+            <h3>What counted as a hallucination</h3>
+            <p>Either answering one of the 5 unanswerable questions instead of saying “Not found”, or giving a quote that isn’t word for word on the cited page.</p>
+            <h3>Results</h3>
+            <div class="table-wrap">
+              <table class="metric-table">
+                <caption>27 questions, gemini-embedding-2 and gemini-3.5-flash-lite, 4 passages retrieved per question</caption>
+                <thead><tr><th scope="col">Metric</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Answer accuracy</th><td><strong>96.3%</strong> (26/27)</td></tr>
+                  <tr><th scope="row">Hallucinations on unanswerable questions</th><td><strong>0/5</strong></td></tr>
+                  <tr><th scope="row">Citation page accuracy</th><td><strong>100%</strong></td></tr>
+                  <tr><th scope="row">Retrieval hit rate @4</th><td>95.5%</td></tr>
+                  <tr><th scope="row">Retrieval MRR</th><td>0.932</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The one miss was an exact code lookup (“What is SEC-09?”): vector search didn’t retrieve the right page, and the app answered “Not found” instead of guessing. That is the failure mode I want: a miss, not a fabrication.</p>
+            <p class="case-note">This is a small, self-written question set, so treat it as a sanity check, not a benchmark.</p>
+          </div>
+        </section>
+
+        <section class="case-section reveal" id="engineering" aria-labelledby="engineering-title">
+          <p class="eyebrow"><span>[04]</span> Engineering</p>
+          <div>
+            <h2 id="engineering-title">Built to <em>run</em>, not just demo.</h2>
+            <ul class="case-list">
+              <li><strong>FastAPI service.</strong> The same pipeline behind <code>POST /upload</code> and <code>POST /ask</code>, alongside the Streamlit app.</li>
+              <li><strong>Docker image.</strong> A Dockerfile for the API, with a Docker build check in CI.</li>
+              <li><strong>60 offline tests in CI.</strong> They need no API key and run on GitHub Actions on every push.</li>
+              <li><strong>Rate limits handled.</strong> The app waits and continues when Gemini’s per-minute limit is hit, and retries temporary server errors once.</li>
+              <li><strong>Fair-use limits on the demo.</strong> The hosted demo works without a key, with per-visitor and daily limits; visitors can add their own key to go past them.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section reveal" id="limitations" aria-labelledby="limitations-title">
+          <p class="eyebrow"><span>[05]</span> Trade-offs</p>
+          <div>
+            <h2 id="limitations-title">Trade-offs <em>and</em> limitations.</h2>
+            <ul class="case-list">
+              <li><strong>Text only.</strong> Scanned or image-only pages need OCR first and are skipped. Tables, formulas and multi-column layouts may extract poorly.</li>
+              <li><strong>Narrow context.</strong> Each answer uses the 4 most relevant passages, so broad questions like “summarise the whole PDF” work poorly.</li>
+              <li><strong>“Not found” isn’t proof of absence.</strong> It can also mean retrieval missed the right passage, especially for exact codes and numbers.</li>
+              <li><strong>Quotes prove the source, not the reasoning.</strong> The app checks that each quote exists, not that every sentence of the answer follows from it.</li>
+              <li><strong>No memory between questions,</strong> and PDFs stay in memory for the session only. It’s a portfolio project, not a hardened production service.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section reveal" id="next" aria-labelledby="next-title">
+          <p class="eyebrow"><span>[06]</span> Next</p>
+          <div>
+            <h2 id="next-title">What I’d <em>improve</em> next.</h2>
+            <ol class="case-list numbered">
+              <li><strong>Hybrid retrieval:</strong> BM25 keyword search plus vector search with reciprocal rank fusion, to fix exact-code misses like SEC-09.</li>
+              <li><strong>Follow-up questions</strong> using recent chat history.</li>
+              <li><strong>Batched and cached embeddings,</strong> and keeping valid citations when one citation in an answer is invalid.</li>
+              <li><strong>Multiple PDFs</strong> with filename and page citations.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="case-section reveal" id="links" aria-labelledby="links-title">
+          <p class="eyebrow"><span>[07]</span> Links</p>
+          <div>
+            <h2 id="links-title">See it <em>yourself.</em></h2>
+            <div class="case-links">
+              <a href="https://chat-from-pdf.streamlit.app/" target="_blank" rel="noreferrer">Live demo <span>↗</span></a>
+              <a href="https://github.com/itsutsaw/pdf-qa-assistant" target="_blank" rel="noreferrer">GitHub repository <span>↗</span></a>
+              <span class="ph">[PLACEHOLDER: demo video link]</span>
+            </div>
+            <p class="case-cta">Want something like this on your own documents? <a class="inline-link" href="index.html#hire">Hire me for a project</a>, or see <a class="inline-link" href="projects.html">more projects</a>.</p>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer"><div class="page-shell"><span>© <span data-current-year></span> Utsaw Kumar · AI Engineer</span><nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="pagecite.html">PageCite case study</a><a href="https://github.com/itsutsaw" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/itsutsaw" target="_blank" rel="noreferrer">LinkedIn ↗</a></nav><a href="#top">Back to top ↑</a></div></footer>
+    <script src="assets/js/content.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

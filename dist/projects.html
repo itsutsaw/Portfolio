@@ -3,11 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Software, systems, and AI/ML projects by Utsaw Kumar." />
+    <meta name="description" content="Projects by Utsaw Kumar, AI engineer: PageCite (RAG with verified citations), fault-tolerant multi-agent LLM research, full-stack SaaS, and systems work." />
+    <link rel="canonical" href="https://itsutsaw.vercel.app/projects" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Utsaw Kumar" />
+    <meta property="og:url" content="https://itsutsaw.vercel.app/projects" />
+    <meta property="og:title" content="Projects | Utsaw Kumar, AI Engineer" />
+    <meta property="og:description" content="Reliable LLM systems shipped end to end: PageCite, fault-tolerant multi-agent LLM research, Morfynx, and more." />
+    <meta property="og:image" content="https://itsutsaw.vercel.app/assets/og/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Utsaw Kumar, AI Engineer: reliable LLM systems, RAG, agents and evals" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Projects | Utsaw Kumar, AI Engineer" />
+    <meta name="twitter:description" content="Reliable LLM systems shipped end to end: PageCite, fault-tolerant multi-agent LLM research, Morfynx, and more." />
+    <meta name="twitter:image" content="https://itsutsaw.vercel.app/assets/og/og-image.png" />
     <meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0c0b" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
-    <title>Projects | Utsaw Kumar</title>
+    <title>Projects | Utsaw Kumar, AI Engineer</title>
     <script>(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){}})();</script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111311'/%3E%3Ccircle cx='18' cy='20' r='5' fill='%23c8ff3e'/%3E%3Ccircle cx='46' cy='22' r='5' fill='%23ecebe4'/%3E%3Ccircle cx='32' cy='46' r='5' fill='%23ff5a1f'/%3E%3Cpath d='M18 20 46 22 32 46Z' fill='none' stroke='%23ecebe4' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,10 +37,12 @@
         <nav class="site-nav" aria-label="Primary navigation" data-nav>
           <a href="index.html#expertise"><span class="nav-no">01</span>Expertise</a>
           <a class="active" aria-current="page" href="projects.html"><span class="nav-no">02</span>Projects</a>
-          <a href="index.html#experience"><span class="nav-no">03</span>Experience</a>
+          <a href="index.html#client-work"><span class="nav-no">03</span>Client work</a>
           <a href="index.html#hire"><span class="nav-no">04</span>Hire me</a>
-          <a href="index.html#about"><span class="nav-no">05</span>About</a>
-          <a class="nav-contact" href="index.html#contact">Say hello</a>
+          <a href="index.html#experience"><span class="nav-no">05</span>Background</a>
+          <a href="index.html#skills"><span class="nav-no">06</span>Skills</a>
+          <a href="index.html#about"><span class="nav-no">07</span>About</a>
+          <a class="nav-contact" href="index.html#contact"><span class="nav-no">08</span>Contact</a>
         </nav>
         <div class="nav-tools">
           <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Toggle theme">
@@ -41,17 +57,17 @@
     <main id="main">
       <section class="projects-hero page-shell">
         <p class="eyebrow reveal"><span>[02]</span> Projects</p>
-        <h1 class="reveal">Things I’ve <em>built</em> and <em>investigated.</em></h1>
-        <p class="reveal">Projects from my resume spanning full-stack development, systems, networking, computer architecture, and AI research.</p>
+        <h1 class="reveal">Reliable AI, <em>shipped</em> end to end.</h1>
+        <p class="reveal">LLM applications and research first, then the full-stack and systems work that shows I can ship and run them. Start with the <a class="inline-link" href="pagecite.html">PageCite case study</a>.</p>
       </section>
 
       <section class="projects-section page-shell">
         <div class="projects-toolbar">
           <div class="project-filters" role="group" aria-label="Filter projects" id="project-filters">
             <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All <span data-count="all"></span></button>
+            <button class="filter-button" type="button" data-filter="ai-ml" aria-pressed="false"><i class="dot dot-ai-ml"></i>AI/ML &amp; Research <span data-count="ai-ml"></span></button>
             <button class="filter-button" type="button" data-filter="web" aria-pressed="false"><i class="dot dot-web"></i>Web &amp; SaaS <span data-count="web"></span></button>
             <button class="filter-button" type="button" data-filter="systems" aria-pressed="false"><i class="dot dot-systems"></i>Systems <span data-count="systems"></span></button>
-            <button class="filter-button" type="button" data-filter="ai-ml" aria-pressed="false"><i class="dot dot-ai-ml"></i>AI/ML &amp; Research <span data-count="ai-ml"></span></button>
           </div>
           <p class="project-count" id="project-count" aria-live="polite"></p>
         </div>
@@ -59,7 +75,7 @@
       </section>
     </main>
 
-    <footer class="site-footer"><div class="page-shell"><span>© <span data-current-year></span> Utsaw Kumar</span><a href="index.html">Return home</a><a href="#top">Back to top ↑</a></div></footer>
+    <footer class="site-footer"><div class="page-shell"><span>© <span data-current-year></span> Utsaw Kumar · AI Engineer</span><nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="pagecite.html">PageCite case study</a><a href="https://github.com/itsutsaw" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/itsutsaw" target="_blank" rel="noreferrer">LinkedIn ↗</a></nav><a href="#top">Back to top ↑</a></div></footer>
     <script src="assets/js/content.js"></script>
     <script src="assets/js/app.js"></script>
   </body>
