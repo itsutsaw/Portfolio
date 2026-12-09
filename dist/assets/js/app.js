@@ -55,23 +55,22 @@
   }
 
   /* ---------- Rendering ---------- */
-  // Text written as "[PLACEHOLDER: ...]" in content.js is shown in a marked style so it is easy to spot.
-  const isPlaceholder = (value) => typeof value === "string" && value.startsWith("[PLACEHOLDER");
-  const text = (value) => isPlaceholder(value) ? `<span class="ph">${escapeHtml(value)}</span>` : escapeHtml(value);
-
+  // A real image or GIF when content.js has one, otherwise a styled cover with the project name and stack.
   function mediaSlot(item, variant = "") {
     const cls = `media-slot${variant ? ` media-${variant}` : ""}`;
     if (item.media && item.media.src) {
-      return `<figure class="${cls}"><img src="${escapeHtml(item.media.src)}" alt="${escapeHtml(item.media.alt || item.mediaAlt || "")}" loading="lazy" decoding="async" /></figure>`;
+      return `<figure class="${cls}"><img src="${escapeHtml(item.media.src)}" alt="${escapeHtml(item.media.alt || "")}" loading="lazy" decoding="async" /></figure>`;
     }
-    return `<figure class="${cls}"><div class="media-placeholder" role="img" aria-label="${escapeHtml(item.mediaAlt || "Image coming soon")}"><span>${escapeHtml(item.mediaPlaceholder || "[PLACEHOLDER: image]")}</span></div></figure>`;
+    if (variant) return "";
+    const name = item.cover || String(item.title).split(" — ")[0];
+    const stack = (item.technologies || []).slice(0, 4).map((t) => `<span>${escapeHtml(t)}</span>`).join("");
+    return `<div class="${cls} media-cover" aria-hidden="true"><span class="cover-prompt">$ open ./${escapeHtml(item.id)}</span><strong>${escapeHtml(name)}</strong><span class="cover-stack">${stack}</span></div>`;
   }
 
   function projectCard(project, index) {
     const links = [
       project.caseStudy ? `<a class="case" href="${escapeHtml(project.caseStudy)}">Read case study <span>→</span></a>` : "",
       project.live ? `<a class="live" href="${escapeHtml(project.live)}" target="_blank" rel="noreferrer"><i aria-hidden="true"></i>Live demo <span>↗</span></a>` : "",
-      !project.live && project.livePlaceholder ? `<span class="ph">${escapeHtml(project.livePlaceholder)}</span>` : "",
       project.github ? `<a href="${escapeHtml(project.github)}" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>` : "",
     ].join("");
     const highlights = project.highlights?.length
@@ -91,21 +90,18 @@
   }
 
   function clientCard(item, index) {
-    const store = item.playStore
-      ? (isPlaceholder(item.playStore) ? `<span class="ph">${escapeHtml(item.playStore)}</span>` : `<a href="${escapeHtml(item.playStore)}" target="_blank" rel="noreferrer">Play Store <span>↗</span></a>`)
-      : "";
+    const store = item.playStore ? `<div class="project-links"><a href="${escapeHtml(item.playStore)}" target="_blank" rel="noreferrer">Play Store <span>↗</span></a></div>` : "";
+    const facts = [["Need", item.need], ["Built", item.built]].filter(([, v]) => v)
+      .map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHtml(v)}</dd></div>`).join("");
     return `<article class="client-card reveal" style="--i:${index}">
       ${mediaSlot(item, "phone")}
       <div class="client-body">
         <p class="client-meta">C/${pad(index + 1)} · ${escapeHtml(item.client)}</p>
-        <h3>${text(item.title)}</h3>
-        <dl class="client-facts">
-          <div><dt>Need</dt><dd>${text(item.need)}</dd></div>
-          <div><dt>Built</dt><dd>${text(item.built)}</dd></div>
-          <div><dt>Delivered</dt><dd>${text(item.delivered)}</dd></div>
-        </dl>
+        <h3>${escapeHtml(item.title)}</h3>
+        ${item.delivered ? `<p class="client-delivered">${escapeHtml(item.delivered)}</p>` : ""}
+        ${facts ? `<dl class="client-facts">${facts}</dl>` : ""}
         <figure class="client-quote"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“${escapeHtml(item.quote)}”</blockquote><figcaption>Fiverr review</figcaption></figure>
-        <div class="project-links">${store}</div>
+        ${store}
       </div>
     </article>`;
   }
@@ -157,7 +153,7 @@
       gigs.innerHTML = freelance.gigs.map((gig, i) => {
         const action = gig.url
           ? `<a class="gig-order" href="${escapeHtml(gig.url)}" target="_blank" rel="noreferrer">Order on Fiverr <span aria-hidden="true">↗</span></a>`
-          : `<a class="gig-order" href="#contact">Email me to order <span aria-hidden="true">→</span></a>${gig.urlPlaceholder ? `<span class="ph">${escapeHtml(gig.urlPlaceholder)}</span>` : ""}`;
+          : `<a class="gig-order" href="mailto:contactutsawkumar@gmail.com?subject=${encodeURIComponent(gig.title)}">Email me to order <span aria-hidden="true">→</span></a>`;
         return `<article class="gig-card reveal" style="--i:${i}"><div class="gig-top"><span class="gig-no">G/${pad(i + 1)}</span><span class="gig-tag">${escapeHtml(gig.tag)}</span></div><h3>${escapeHtml(gig.title)}</h3><p>${escapeHtml(gig.description)}</p><p class="gig-price">Pricing discussed per project</p><div class="gig-actions">${action}</div></article>`;
       }).join("");
     }
