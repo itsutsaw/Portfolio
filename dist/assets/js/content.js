@@ -120,7 +120,7 @@ window.portfolioData = {
       categoryLabel: "AI/ML & Research",
       date: "November 2026",
       description: "An end-to-end predictive-maintenance pipeline on the AI4I 2020 dataset that ranks machines by failure risk so maintenance teams know what to inspect first.",
-      highlights: ["Physics-based features lifted PR-AUC from 0.717 to 0.899", "Removed leaky failure-type columns and tuned the threshold for maintenance cost", "Catches 88% of failures; riskiest 5% of machines hold 88% of failures"],
+      highlights: ["Physics-based features lifted PR-AUC from 0.72 to 0.91", "Removed leaky failure-type columns and tuned the threshold for maintenance cost", "Catches 88% of failures; riskiest 5% of machines hold 88% of failures"],
       technologies: ["Python", "scikit-learn", "pandas", "Gradient boosting"],
       media: null,
       mediaPlaceholder: "[PLACEHOLDER: precision-recall or risk-ranking chart]",
