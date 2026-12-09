@@ -1,8 +1,9 @@
 (function () {
   "use strict";
 
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const data = window.portfolioData;
-  if (!data) return;
 
   const escapeHtml = (value) => String(value)
     .replaceAll("&", "&amp;")
@@ -11,21 +12,63 @@
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
+  const pad = (n) => String(n).padStart(2, "0");
   const tags = (items) => `<div class="tag-list">${items.map((item) => `<span>${escapeHtml(item)}</span>`).join("")}</div>`;
 
-  function projectCard(project) {
+  /* ---------- Theme ---------- */
+  function setupTheme() {
+    const button = document.querySelector("[data-theme-toggle]");
+    const sync = () => {
+      const dark = root.dataset.theme === "dark";
+      if (button) {
+        button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        button.setAttribute("aria-pressed", String(dark));
+      }
+      const meta = document.querySelectorAll('meta[name="theme-color"]');
+      meta.forEach((m) => { m.setAttribute("content", dark ? "#0b0c0b" : "#f2eee5"); m.removeAttribute("media"); });
+    };
+    sync();
+    if (!button) return;
+
+    button.addEventListener("click", (event) => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      const apply = () => {
+        root.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (e) { /* storage unavailable */ }
+        sync();
+        window.dispatchEvent(new Event("themechange"));
+      };
+
+      if (!document.startViewTransition || reduceMotion) { apply(); return; }
+      const rect = button.getBoundingClientRect();
+      const x = event.clientX || rect.left + rect.width / 2;
+      const y = event.clientY || rect.top + rect.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const transition = document.startViewTransition(apply);
+      transition.ready.then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 650, easing: "cubic-bezier(.7,0,.2,1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(() => {});
+    });
+  }
+
+  /* ---------- Rendering ---------- */
+  function projectCard(project, index) {
     const links = [
       project.github ? `<a href="${escapeHtml(project.github)}" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>` : "",
-      project.live ? `<a href="${escapeHtml(project.live)}" target="_blank" rel="noreferrer">Live project <span>↗</span></a>` : "",
+      project.live ? `<a class="live" href="${escapeHtml(project.live)}" target="_blank" rel="noreferrer"><i aria-hidden="true"></i>Live project <span>↗</span></a>` : "",
     ].join("");
     const highlights = project.highlights?.length
       ? `<ul class="project-highlights">${project.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
       : "";
 
-    return `<article class="project-card" data-category="${escapeHtml(project.category)}">
-      <div class="project-card-top"><span class="project-category">${escapeHtml(project.categoryLabel)}</span><span class="project-date">${escapeHtml(project.date)}</span></div>
+    return `<article class="project-card reveal" data-category="${escapeHtml(project.category)}" style="--i:${index}">
+      <div class="project-card-top"><span class="project-no">P/${pad(index + 1)}</span><span class="project-category"><i class="dot dot-${escapeHtml(project.category)}"></i>${escapeHtml(project.categoryLabel)}</span></div>
       <h3>${escapeHtml(project.title)}</h3>
-      <p>${escapeHtml(project.description)}</p>
+      <p class="project-date">${escapeHtml(project.date)}</p>
+      <p class="project-desc">${escapeHtml(project.description)}</p>
       ${highlights}
       ${tags(project.technologies)}
       <div class="project-links">${links}</div>
@@ -35,7 +78,7 @@
   function renderHome() {
     const expertise = document.querySelector("#expertise-grid");
     if (expertise) {
-      expertise.innerHTML = data.expertise.map((item) => `<article class="expertise-card"><span>${escapeHtml(item.number)}</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p>${tags(item.skills)}</article>`).join("");
+      expertise.innerHTML = data.expertise.map((item) => `<article class="expertise-row reveal"><span class="expertise-no">${escapeHtml(item.number)}</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p>${tags(item.skills)}</article>`).join("");
     }
 
     const featured = document.querySelector("#featured-projects");
@@ -43,16 +86,24 @@
 
     const experience = document.querySelector("#experience-list");
     if (experience) {
-      experience.innerHTML = data.experience.map((item) => `<article class="timeline-item"><div><h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.organization)}</p></div><time>${escapeHtml(item.date)}</time><p>${escapeHtml(item.description)}</p></article>`).join("");
+      experience.innerHTML = data.experience.map((item) => `<article class="timeline-item"><time>${escapeHtml(item.date)}</time><div><h4>${escapeHtml(item.title)}</h4><p class="org">${escapeHtml(item.organization)}</p><p>${escapeHtml(item.description)}</p></div></article>`).join("");
     }
 
     const education = document.querySelector("#education-list");
     if (education) {
-      education.innerHTML = data.education.map((item) => `<article class="timeline-item compact"><div><h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.organization)}</p></div><time>${escapeHtml(item.date)}</time><p>${escapeHtml(item.detail)}</p></article>`).join("");
+      education.innerHTML = data.education.map((item) => `<article class="timeline-item compact"><time>${escapeHtml(item.date)}</time><div><h4>${escapeHtml(item.title)}</h4><p class="org">${escapeHtml(item.organization)}</p><p class="detail">${escapeHtml(item.detail)}</p></div></article>`).join("");
     }
 
     const skills = document.querySelector("#skills-grid");
-    if (skills) skills.innerHTML = data.skillGroups.map((group) => `<article class="skill-group"><h3>${escapeHtml(group.title)}</h3>${tags(group.items)}</article>`).join("");
+    if (skills) skills.innerHTML = data.skillGroups.map((group, i) => `<article class="skill-group reveal" style="--i:${i}"><div class="skill-head"><h3>${escapeHtml(group.title)}</h3><span>${pad(group.items.length)}</span></div>${tags(group.items)}</article>`).join("");
+
+    const ticker = document.querySelector("[data-ticker]");
+    if (ticker) {
+      const items = [...new Set(data.skillGroups.flatMap((g) => g.items).concat(data.expertise.flatMap((e) => e.skills)))]
+        .filter((s) => s.length < 26);
+      const row = items.map((s) => `<span>${escapeHtml(s)}</span>`).join("");
+      ticker.innerHTML = `<div>${row}</div><div>${row}</div>`;
+    }
   }
 
   function renderProjects() {
@@ -61,42 +112,231 @@
     const filterGroup = document.querySelector("#project-filters");
     if (!grid || !filterGroup) return;
 
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const key = el.dataset.count;
+      el.textContent = pad(key === "all" ? data.projects.length : data.projects.filter((p) => p.category === key).length);
+    });
+
     function applyFilter(category) {
       const visible = category === "all" ? data.projects : data.projects.filter((project) => project.category === category);
       grid.innerHTML = visible.map(projectCard).join("");
-      if (count) count.textContent = `${visible.length} project${visible.length === 1 ? "" : "s"}`;
+      if (count) count.textContent = `Showing ${visible.length} project${visible.length === 1 ? "" : "s"}`;
+      observeReveals(grid);
+      setupSpotlight(grid);
     }
 
     filterGroup.addEventListener("click", (event) => {
       const button = event.target.closest("[data-filter]");
       if (!button) return;
-      filterGroup.querySelectorAll("[data-filter]").forEach((item) => item.classList.remove("active"));
+      filterGroup.querySelectorAll("[data-filter]").forEach((item) => { item.classList.remove("active"); item.setAttribute("aria-pressed", "false"); });
       button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
       applyFilter(button.dataset.filter);
     });
 
     applyFilter("all");
   }
 
+  /* ---------- Interactions ---------- */
   function setupNavigation() {
     const button = document.querySelector("[data-menu-button]");
     const nav = document.querySelector("[data-nav]");
+    const header = document.querySelector(".site-header");
+    if (header) {
+      const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
     if (!button || !nav) return;
+    const close = () => { button.setAttribute("aria-expanded", "false"); nav.classList.remove("open"); document.body.classList.remove("nav-open"); };
     button.addEventListener("click", () => {
       const open = button.getAttribute("aria-expanded") === "true";
       button.setAttribute("aria-expanded", String(!open));
       nav.classList.toggle("open", !open);
+      document.body.classList.toggle("nav-open", !open);
     });
-    nav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        button.setAttribute("aria-expanded", "false");
-        nav.classList.remove("open");
-      }
+    nav.addEventListener("click", (event) => { if (event.target.closest("a")) close(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") close(); });
+  }
+
+  let revealObserver;
+  function observeReveals(scope = document) {
+    const items = scope.querySelectorAll(".reveal:not(.is-visible)");
+    if (reduceMotion || !("IntersectionObserver" in window)) { items.forEach((el) => el.classList.add("is-visible")); return; }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add("is-visible"); revealObserver.unobserve(entry.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }
+    items.forEach((el) => revealObserver.observe(el));
+  }
+
+  function setupSpotlight(scope = document) {
+    scope.querySelectorAll(".project-card, .skill-group").forEach((card) => {
+      if (card.dataset.spot) return;
+      card.dataset.spot = "1";
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+      });
     });
   }
 
+  function setupCopy() {
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+          button.textContent = "Copied ✓";
+        } catch (e) {
+          button.textContent = "Press ⌘/Ctrl+C";
+        }
+        setTimeout(() => { button.textContent = "Copy"; }, 1800);
+      });
+    });
+  }
+
+  function setupTyped() {
+    const el = document.querySelector("[data-typed]");
+    if (!el) return;
+    const lines = [
+      "./p2p-chat --peers 4 --non-blocking",
+      "python evaluate.py  # 0% hallucination",
+      "npm run dev  # morfynx",
+      "solve --steiner --fault-tolerant",
+      "sim-outorder -sched critical-path",
+    ];
+    if (reduceMotion) { el.textContent = lines[0]; return; }
+    let line = 0; let char = 0; let deleting = false;
+    const tick = () => {
+      const text = lines[line];
+      char += deleting ? -1 : 1;
+      el.textContent = text.slice(0, char);
+      let delay = deleting ? 22 : 55 + Math.random() * 60;
+      if (!deleting && char === text.length) { deleting = true; delay = 2200; }
+      else if (deleting && char === 0) { deleting = false; line = (line + 1) % lines.length; delay = 400; }
+      setTimeout(tick, delay);
+    };
+    setTimeout(tick, 900);
+  }
+
+  /* ---------- Hero graph: a fault-tolerant network that reroutes when nodes fail ---------- */
+  function setupGraph() {
+    const canvas = document.querySelector("[data-graph]");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let width = 0; let height = 0; let nodes = []; let colors = {}; let running = true; let frame;
+    const pointer = { x: -9999, y: -9999 };
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const readColors = () => {
+      const s = getComputedStyle(root);
+      colors = {
+        line: s.getPropertyValue("--graph-line").trim(),
+        node: s.getPropertyValue("--graph-node").trim(),
+        accent: s.getPropertyValue("--accent").trim(),
+        fail: s.getPropertyValue("--graph-fail").trim(),
+      };
+    };
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width; height = rect.height;
+      canvas.width = width * dpr; canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(70, Math.max(26, (width * height) / 16000)));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: 1.4 + Math.random() * 2.2,
+        down: 0,
+        hub: Math.random() < 0.12,
+      }));
+    };
+
+    const maxDist = () => Math.min(170, Math.max(110, width / 9));
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      const md = maxDist();
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        if (a.down > 0) continue;
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          if (b.down > 0) continue;
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < md) {
+            const near = Math.hypot((a.x + b.x) / 2 - pointer.x, (a.y + b.y) / 2 - pointer.y) < 140;
+            ctx.strokeStyle = near ? colors.accent : colors.line;
+            ctx.globalAlpha = (1 - d / md) * (near ? 0.9 : 0.55);
+            ctx.lineWidth = near ? 1.2 : 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      nodes.forEach((n) => {
+        ctx.beginPath();
+        if (n.down > 0) {
+          ctx.strokeStyle = colors.fail; ctx.lineWidth = 1.2;
+          ctx.arc(n.x, n.y, n.r + 2.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(n.x - 3, n.y - 3); ctx.lineTo(n.x + 3, n.y + 3); ctx.moveTo(n.x + 3, n.y - 3); ctx.lineTo(n.x - 3, n.y + 3); ctx.stroke();
+        } else {
+          ctx.fillStyle = n.hub ? colors.accent : colors.node;
+          ctx.arc(n.x, n.y, n.hub ? n.r + 1.4 : n.r, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+    };
+
+    const step = () => {
+      nodes.forEach((n) => {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < -20) n.x = width + 20; if (n.x > width + 20) n.x = -20;
+        if (n.y < -20) n.y = height + 20; if (n.y > height + 20) n.y = -20;
+        const dx = n.x - pointer.x; const dy = n.y - pointer.y; const d = Math.hypot(dx, dy);
+        if (d < 90 && d > 0) { n.x += (dx / d) * 0.6; n.y += (dy / d) * 0.6; }
+        if (n.down > 0) n.down -= 1;
+      });
+      if (Math.random() < 0.012) {
+        const victim = nodes[Math.floor(Math.random() * nodes.length)];
+        if (victim && !victim.hub) victim.down = 160;
+      }
+      draw();
+      if (running) frame = requestAnimationFrame(step);
+    };
+
+    readColors(); resize();
+    if (reduceMotion) { draw(); }
+    else {
+      frame = requestAnimationFrame(step);
+      const io = new IntersectionObserver(([entry]) => {
+        running = entry.isIntersecting;
+        if (running) { cancelAnimationFrame(frame); frame = requestAnimationFrame(step); }
+      });
+      io.observe(canvas);
+    }
+    let resizeTimer;
+    window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { resize(); draw(); }, 150); });
+    window.addEventListener("themechange", () => { readColors(); draw(); });
+    const hero = canvas.parentElement;
+    hero.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; });
+    hero.addEventListener("pointerleave", () => { pointer.x = -9999; pointer.y = -9999; });
+  }
+
   document.querySelectorAll("[data-current-year]").forEach((item) => { item.textContent = new Date().getFullYear(); });
+  setupTheme();
   setupNavigation();
-  if (document.body.dataset.page === "home") renderHome();
-  if (document.body.dataset.page === "projects") renderProjects();
+  if (data && document.body.dataset.page === "home") renderHome();
+  if (data && document.body.dataset.page === "projects") renderProjects();
+  observeReveals();
+  setupSpotlight();
+  setupCopy();
+  setupTyped();
+  setupGraph();
 })();
