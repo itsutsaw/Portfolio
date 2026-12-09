@@ -31,6 +31,7 @@ window.portfolioData = {
     },
   ],
 
+  // Add `client: true` to a project built for a freelance client to show a "Client project" tag on its card.
   projects: [
     {
       id: "pagecite",
@@ -138,12 +139,52 @@ window.portfolioData = {
     },
   ],
 
+  /*
+   * FREELANCING
+   * Numbers and quotes are copied from the public Fiverr profile.
+   * Update them here when the profile changes.
+   */
+  freelance: {
+    profileUrl: "https://www.fiverr.com/sunnyjaiswalwor",
+    stats: [
+      { value: "4.9", suffix: "★", label: "Fiverr rating" },
+      { value: "21", label: "Five-star reviews" },
+      { value: "24", label: "Orders completed" },
+    ],
+    services: [
+      {
+        number: "01",
+        title: "Android apps",
+        description: "Native apps in Kotlin and Jetpack Compose with Firebase backends, from a single feature to a finished app.",
+        skills: ["Kotlin", "Jetpack Compose", "Firebase", "Java"],
+      },
+      {
+        number: "02",
+        title: "Web apps",
+        description: "Responsive full-stack web apps with authentication, APIs, and a database, deployed and ready to use.",
+        skills: ["Next.js", "React", "MERN", "TypeScript"],
+      },
+      {
+        number: "03",
+        title: "AI features",
+        description: "In-app chatbots and document Q&A that answer from your own data, with sources you can check.",
+        skills: ["LLM APIs", "RAG", "LangChain", "Python"],
+      },
+    ],
+    extra: "Also on Fiverr: 2D character animation videos.",
+    reviews: [
+      { quote: "Excellent code in record time! Thank you!", country: "United States" },
+      { quote: "I asked him to make me an app and he made it within an hour!", country: "Morocco" },
+      { quote: "Excellent Service! Went above and beyond to help me with my project!", country: "Australia" },
+    ],
+  },
+
   experience: [
     {
-      title: "Freelance Android Developer",
-      organization: "Self-employed",
-      date: "2023 – 2025",
-      description: "Built and delivered more than ten native Android applications based on client requirements, including notification, breathing exercise, and technical calculator applications. Maintained a 5.0/5 client rating.",
+      title: "Freelance Developer",
+      organization: "Fiverr · Self-employed",
+      date: "2023 – Present",
+      description: "Built and delivered more than ten native Android applications based on client requirements, including notification, breathing exercise, and technical calculator applications. 24 Fiverr orders completed with a 4.9/5 rating across 21 five-star reviews.",
     },
     {
       title: "Teaching Assistant — Operating Systems Lab",

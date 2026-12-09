@@ -65,7 +65,7 @@
       : "";
 
     return `<article class="project-card reveal" data-category="${escapeHtml(project.category)}" style="--i:${index}">
-      <div class="project-card-top"><span class="project-no">P/${pad(index + 1)}</span><span class="project-category"><i class="dot dot-${escapeHtml(project.category)}"></i>${escapeHtml(project.categoryLabel)}</span></div>
+      <div class="project-card-top"><span class="project-no">P/${pad(index + 1)}</span>${project.client ? `<span class="client-tag">Client project</span>` : ""}<span class="project-category"><i class="dot dot-${escapeHtml(project.category)}"></i>${escapeHtml(project.categoryLabel)}</span></div>
       <h3>${escapeHtml(project.title)}</h3>
       <p class="project-date">${escapeHtml(project.date)}</p>
       <p class="project-desc">${escapeHtml(project.description)}</p>
@@ -92,6 +92,21 @@
     const education = document.querySelector("#education-list");
     if (education) {
       education.innerHTML = data.education.map((item) => `<article class="timeline-item compact"><time>${escapeHtml(item.date)}</time><div><h4>${escapeHtml(item.title)}</h4><p class="org">${escapeHtml(item.organization)}</p><p class="detail">${escapeHtml(item.detail)}</p></div></article>`).join("");
+    }
+
+    const freelance = data.freelance;
+    const hireStats = document.querySelector("#hire-stats");
+    if (hireStats && freelance) {
+      hireStats.innerHTML = freelance.stats.map((stat) => `<div class="hire-stat"><dt>${escapeHtml(stat.label)}</dt><dd>${escapeHtml(stat.value)}${stat.suffix ? `<span aria-hidden="true">${escapeHtml(stat.suffix)}</span>` : ""}</dd></div>`).join("");
+    }
+    const hireServices = document.querySelector("#hire-services");
+    if (hireServices && freelance) {
+      hireServices.innerHTML = freelance.services.map((item, i) => `<article class="service-card reveal" style="--i:${i}"><div class="service-top"><span class="service-no">${escapeHtml(item.number)}</span><span class="service-arrow" aria-hidden="true">↗</span></div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p>${tags(item.skills)}</article>`).join("")
+        + (freelance.extra ? `<p class="service-extra reveal">${escapeHtml(freelance.extra)}</p>` : "");
+    }
+    const hireReviews = document.querySelector("#hire-reviews");
+    if (hireReviews && freelance) {
+      hireReviews.innerHTML = freelance.reviews.map((review, i) => `<figure class="review reveal" style="--i:${i}"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“${escapeHtml(review.quote)}”</blockquote><figcaption>Fiverr client · ${escapeHtml(review.country)}</figcaption></figure>`).join("");
     }
 
     const skills = document.querySelector("#skills-grid");
@@ -174,7 +189,7 @@
   }
 
   function setupSpotlight(scope = document) {
-    scope.querySelectorAll(".project-card, .skill-group").forEach((card) => {
+    scope.querySelectorAll(".project-card, .skill-group, .service-card").forEach((card) => {
       if (card.dataset.spot) return;
       card.dataset.spot = "1";
       card.addEventListener("pointermove", (event) => {
@@ -208,6 +223,7 @@
       "npm run dev  # morfynx",
       "solve --steiner --fault-tolerant",
       "sim-outorder -sched critical-path",
+      "open fiverr.com/sunnyjaiswalwor  # hire me",
     ];
     if (reduceMotion) { el.textContent = lines[0]; return; }
     let line = 0; let char = 0; let deleting = false;
