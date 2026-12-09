@@ -3,8 +3,8 @@
  * Edit this file to update projects, skills, experience, or education.
  * The page layout is generated automatically from this data.
  *
- * Anything still to be filled in is written as "[PLACEHOLDER: ...]".
- * Search this file for "PLACEHOLDER" to find them all.
+ * Optional fields (media, live, playStore, need, built, url) can be left out or set to null:
+ * the site simply doesn't show them until you add real content.
  */
 window.portfolioData = {
   // Skills shown in the scrolling ticker under the hero.
@@ -43,12 +43,14 @@ window.portfolioData = {
   /*
    * PROJECTS
    * Order here is the order on the site. `featured: true` puts a project on the homepage.
-   * media: { src, alt } shows an image or GIF. Until you have one, mediaPlaceholder shows a labelled slot.
+   * media: { src, alt } shows an image or GIF (put files in dist/assets/img/).
+   * Without media, the card shows a styled cover with the project name and stack.
    * Add `client: true` to a project built for a freelance client to show a "Client project" tag.
    */
   projects: [
     {
       id: "pagecite",
+      cover: "PageCite", // short name shown on the card cover when there is no image
       title: "PageCite — Chat with your PDF",
       category: "ai-ml",
       categoryLabel: "AI/ML & Research",
@@ -57,8 +59,6 @@ window.portfolioData = {
       highlights: ["Every quote is checked word-for-word against the cited page", "96.3% answer accuracy and 0 fabricated quotes on a 27-question labelled evaluation set", "Streamlit app, FastAPI service, Docker image, and 60 offline tests in CI"],
       technologies: ["Python", "LangChain", "FAISS", "Gemini API", "Streamlit", "FastAPI", "Docker"],
       media: null,
-      mediaPlaceholder: "[PLACEHOLDER: PageCite demo GIF or screenshot]",
-      mediaAlt: "PageCite answering a question about a PDF, with the verified quote and page number shown under the answer",
       github: "https://github.com/itsutsaw/pdf-qa-assistant",
       live: "https://chat-from-pdf.streamlit.app/",
       caseStudy: "pagecite.html",
@@ -66,6 +66,7 @@ window.portfolioData = {
     },
     {
       id: "fault-tolerant-llm",
+      cover: "Fault-tolerant agents", // short name shown on the card cover when there is no image
       title: "Fault-Tolerant Multi-Agent LLM Systems",
       category: "ai-ml",
       categoryLabel: "M.Tech research",
@@ -73,16 +74,14 @@ window.portfolioData = {
       description: "My own M.Tech research at IIT Bhubaneswar: I formulated a new optimization problem for minimum-cost multi-agent LLM topologies that keep completing tasks even when agents fail.",
       highlights: ["Original problem formulation that generalizes the Steiner Network problem", "Models dynamic, history-dependent token costs", "Interactive web-based topology visualizer that demonstrates the problem"],
       technologies: ["Python", "Multi-agent systems", "Graph optimization", "Reliability theory"],
-      media: null,
-      mediaPlaceholder: "[PLACEHOLDER: topology visualizer screenshot or GIF]",
-      mediaAlt: "Interactive topology visualizer showing a multi-agent LLM network that stays connected when agents fail",
+      media: { src: "assets/img/topology-visualizer.gif", alt: "Topology visualizer: with relay R2 failed, the chain topology disconnects a terminal, while the redundant network keeps all terminals connected" },
       github: "https://github.com/itsutsaw/Fault-tolerence-topology-visualizer",
       live: null,
-      livePlaceholder: "[PLACEHOLDER: live demo of the topology visualizer]",
       featured: true,
     },
     {
       id: "morfynx",
+      cover: "Morfynx", // short name shown on the card cover when there is no image
       title: "Morfynx",
       category: "web",
       categoryLabel: "Full-stack SaaS",
@@ -91,14 +90,13 @@ window.portfolioData = {
       highlights: ["Authentication and protected routes with Clerk middleware", "Media pipeline: upload, transform, and optimize images and videos", "Deployed and live on Vercel"],
       technologies: ["Next.js", "TypeScript", "Cloudinary", "Clerk"],
       media: null,
-      mediaPlaceholder: "[PLACEHOLDER: Morfynx screenshot]",
-      mediaAlt: "Morfynx dashboard with an uploaded image and its transformation options",
       github: "https://github.com/itsutsaw/AI-powered-saas",
       live: "https://morfynx.vercel.app/",
       featured: true,
     },
     {
       id: "p2p-chat",
+      cover: "P2P Chat", // short name shown on the card cover when there is no image
       title: "Decentralized P2P Chat Application",
       category: "systems",
       categoryLabel: "Systems & Networking",
@@ -107,14 +105,13 @@ window.portfolioData = {
       highlights: ["Single-threaded non-blocking I/O", "Private and broadcast messaging", "Peer discovery and connection management"],
       technologies: ["C++", "TCP/IP", "Socket programming", "Non-blocking I/O"],
       media: null,
-      mediaPlaceholder: "[PLACEHOLDER: terminal recording of peers chatting]",
-      mediaAlt: "Terminal windows of several peers exchanging private and broadcast messages",
       github: "https://github.com/itsutsaw/P2p-chat",
       live: null,
       featured: true,
     },
     {
       id: "machine-failure-prediction",
+      cover: "Machine Failure", // short name shown on the card cover when there is no image
       title: "Machine Failure Prediction",
       category: "ai-ml",
       categoryLabel: "AI/ML & Research",
@@ -123,14 +120,13 @@ window.portfolioData = {
       highlights: ["Physics-based features lifted PR-AUC from 0.72 to 0.91", "Removed leaky failure-type columns and tuned the threshold for maintenance cost", "Catches 88% of failures; riskiest 5% of machines hold 88% of failures"],
       technologies: ["Python", "scikit-learn", "pandas", "Gradient boosting"],
       media: null,
-      mediaPlaceholder: "[PLACEHOLDER: precision-recall or risk-ranking chart]",
-      mediaAlt: "Chart of machines ranked by predicted failure risk",
       github: "https://github.com/itsutsaw/machine-failure-prediction",
       live: null,
       featured: false,
     },
     {
       id: "customer-churn-prediction",
+      cover: "Customer Churn", // short name shown on the card cover when there is no image
       title: "Customer Churn Prediction",
       category: "ai-ml",
       categoryLabel: "AI/ML & Research",
@@ -139,14 +135,13 @@ window.portfolioData = {
       highlights: ["0.845 ROC-AUC and 0.79 recall on a held-out test set", "Leakage-free scikit-learn pipeline with cross-validated model comparison", "Top 20% riskiest customers contain over half of all churners"],
       technologies: ["Python", "scikit-learn", "pandas", "Gradient boosting"],
       media: null,
-      mediaPlaceholder: "[PLACEHOLDER: ROC curve or lift chart]",
-      mediaAlt: "Chart showing how many churners are found in the riskiest customers",
       github: "https://github.com/itsutsaw/customer-churn-prediction",
       live: null,
       featured: false,
     },
     {
       id: "connection-manager",
+      cover: "Connections", // short name shown on the card cover when there is no image
       title: "Connections — Personal Connection Manager",
       category: "web",
       categoryLabel: "Web & SaaS",
@@ -155,14 +150,13 @@ window.portfolioData = {
       highlights: ["Google sign-in restricted to a single allowed account", "Conversation log with follow-ups, tags, and a dashboard", "Every query scoped per user; one-click JSON backup export"],
       technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Auth.js", "Tailwind CSS"],
       media: null,
-      mediaPlaceholder: "[PLACEHOLDER: Connections dashboard screenshot]",
-      mediaAlt: "Connections dashboard listing people, recent conversations, and follow-ups",
       github: "https://github.com/itsutsaw/connection-manager",
       live: null,
       featured: false,
     },
     {
       id: "simplescalar-scheduling",
+      cover: "Scheduling", // short name shown on the card cover when there is no image
       title: "FIFO and Critical-Path-Aware Scheduling",
       category: "systems",
       categoryLabel: "Computer Architecture",
@@ -171,8 +165,6 @@ window.portfolioData = {
       highlights: ["Redesigned RUU ready-queue handling", "Benchmarked across five SPEC-style workloads", "Measured IPC, latency, and simulation cycles"],
       technologies: ["C", "SimpleScalar", "Computer architecture", "Benchmarking"],
       media: null,
-      mediaPlaceholder: "[PLACEHOLDER: benchmark results chart]",
-      mediaAlt: "Chart comparing IPC and latency of the schedulers against the baseline",
       github: "https://github.com/itsutsaw/FIFO-and-Critical-Path-Aware-schduling",
       live: null,
       featured: false,
@@ -182,7 +174,7 @@ window.portfolioData = {
   /*
    * CLIENT WORK (Android freelance)
    * Facts and quotes come only from the public Fiverr profile. No client names.
-   * Fill in the placeholders when you have the details; add `media: { src, alt }` for a phone screenshot.
+   * Optional fields, shown only when filled in: need, built, playStore, media: { src, alt } (phone screenshot).
    */
   clientWork: {
     trustLine: ["10+ apps delivered", "24 orders", "4.9★", "clients in the US, Australia, Morocco and India"],
@@ -190,35 +182,20 @@ window.portfolioData = {
       {
         title: "Calendar app",
         client: "Fiverr client · India",
-        need: "A well-designed, functional calendar app.",
-        built: "[PLACEHOLDER: stack and key features]",
-        delivered: "1 day",
+        delivered: "Delivered in 1 day",
         quote: "Had a great experience working with Utsaw. Delivered exactly what I needed—a well-designed and functional calendar app.",
-        mediaPlaceholder: "[PLACEHOLDER: calendar app screenshot]",
-        mediaAlt: "Calendar app month view on an Android phone",
-        playStore: "[PLACEHOLDER: Play Store link, if published]",
       },
       {
-        title: "[PLACEHOLDER: app name]",
+        title: "Android app",
         client: "Repeat Fiverr client · Australia",
-        need: "[PLACEHOLDER: what the client needed]",
-        built: "[PLACEHOLDER: stack and key features]",
-        delivered: "3 days per order, across an ongoing collaboration",
+        delivered: "Ongoing collaboration, 3 days per order",
         quote: "Excellent Service! Went above and beyond to help me with my project! Really impressed with his skills!!",
-        mediaPlaceholder: "[PLACEHOLDER: app screenshot or screen recording]",
-        mediaAlt: "[PLACEHOLDER: describe the screenshot]",
-        playStore: "[PLACEHOLDER: Play Store link, if published]",
       },
       {
-        title: "[PLACEHOLDER: app name]",
+        title: "Android app",
         client: "Fiverr client · Morocco",
-        need: "[PLACEHOLDER: what the client needed]",
-        built: "[PLACEHOLDER: stack and key features]",
-        delivered: "1 day",
+        delivered: "Delivered in 1 day",
         quote: "I asked him to make me an app and he made it within an hour! Excellent dev with great communication",
-        mediaPlaceholder: "[PLACEHOLDER: app screenshot or screen recording]",
-        mediaAlt: "[PLACEHOLDER: describe the screenshot]",
-        playStore: "[PLACEHOLDER: Play Store link, if published]",
       },
     ],
   },
@@ -230,7 +207,7 @@ window.portfolioData = {
    */
   freelance: {
     profileUrl: "https://www.fiverr.com/sunnyjaiswalwor",
-    // Set to your booking link (for example a Cal.com page) to show the "Book a 15-min call" button.
+    // Set to your booking link (for example a free Cal.com page) to show the "Book a 15-min call" buttons.
     bookingUrl: null,
     stats: [
       { value: "4.9", suffix: "★", label: "Fiverr rating" },
@@ -267,8 +244,7 @@ window.portfolioData = {
         title: "AI chatbot on your documents",
         description: "A chatbot that answers from your PDFs or docs with the source quote and page for every answer.",
         tag: "AI",
-        url: null,
-        urlPlaceholder: "[PLACEHOLDER: Fiverr gig link for an AI chatbot, if you create one]",
+        url: null, // add the Fiverr gig link here if you create one
       },
       {
         title: "Android app in Kotlin and Jetpack Compose with Firebase",
