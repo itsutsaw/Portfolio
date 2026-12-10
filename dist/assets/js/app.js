@@ -161,11 +161,6 @@
     const skills = document.querySelector("#skills-grid");
     if (skills) skills.innerHTML = data.skillGroups.map((group, i) => `<article class="skill-group reveal" style="--i:${i}"><div class="skill-head"><h3>${escapeHtml(group.title)}</h3><span>${pad(group.items.length)}</span></div>${tags(group.items)}</article>`).join("");
 
-    const ticker = document.querySelector("[data-ticker]");
-    if (ticker && data.ticker) {
-      const row = data.ticker.map((s) => `<span>${escapeHtml(s)}</span>`).join("");
-      ticker.innerHTML = `<div>${row}</div><div>${row}</div>`;
-    }
   }
 
   // Shows "Book a call" links only once a booking URL is set in content.js.
@@ -192,7 +187,6 @@
       grid.innerHTML = visible.map(projectCard).join("");
       if (count) count.textContent = `Showing ${visible.length} project${visible.length === 1 ? "" : "s"}`;
       observeReveals(grid);
-      setupSpotlight(grid);
     }
 
     filterGroup.addEventListener("click", (event) => {
@@ -241,18 +235,6 @@
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     }
     items.forEach((el) => revealObserver.observe(el));
-  }
-
-  function setupSpotlight(scope = document) {
-    scope.querySelectorAll(".project-card, .skill-group, .service-card, .gig-card, .client-card").forEach((card) => {
-      if (card.dataset.spot) return;
-      card.dataset.spot = "1";
-      card.addEventListener("pointermove", (event) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${event.clientY - rect.top}px`);
-      });
-    });
   }
 
   function setupCopy() {
@@ -406,7 +388,6 @@
   if (data && document.body.dataset.page === "home") renderHome();
   if (data && document.body.dataset.page === "projects") renderProjects();
   observeReveals();
-  setupSpotlight();
   setupBooking();
   setupCopy();
   setupTyped();

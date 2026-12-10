@@ -33,16 +33,16 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="nav-shell">
-        <a class="brand" href="index.html" aria-label="Utsaw Kumar home"><span class="brand-dot" aria-hidden="true"></span><span>utsaw<span class="brand-sep">.</span>kumar</span><span class="brand-caret" aria-hidden="true">_</span></a>
+        <a class="brand" href="index.html" aria-label="Utsaw Kumar home"><span class="brand-dot" aria-hidden="true"></span><span>utsaw<span class="brand-sep">.</span>kumar</span></a>
         <nav class="site-nav" aria-label="Primary navigation" data-nav>
-          <a href="index.html#expertise"><span class="nav-no">01</span>Expertise</a>
-          <a class="active" href="projects.html"><span class="nav-no">02</span>Projects</a>
-          <a href="index.html#client-work"><span class="nav-no">03</span>Client work</a>
-          <a href="index.html#hire"><span class="nav-no">04</span>Hire me</a>
-          <a href="index.html#experience"><span class="nav-no">05</span>Background</a>
-          <a href="index.html#skills"><span class="nav-no">06</span>Skills</a>
-          <a href="index.html#about"><span class="nav-no">07</span>About</a>
-          <a class="nav-contact" href="index.html#contact"><span class="nav-no">08</span>Contact</a>
+          <a href="index.html#expertise">Expertise</a>
+          <a class="active" href="projects.html">Projects</a>
+          <a href="index.html#client-work">Client work</a>
+          <a href="index.html#hire">Hire me</a>
+          <a href="index.html#experience">Background</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#about">About</a>
+          <a class="nav-contact" href="index.html#contact">Contact</a>
         </nav>
         <div class="nav-tools">
           <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Toggle theme">
@@ -57,7 +57,7 @@
     <main id="main">
       <section class="case-hero page-shell">
         <p class="eyebrow reveal"><a class="crumb" href="projects.html">Projects</a> <span>/</span> Case study</p>
-        <h1 class="reveal">PageCite: a PDF chatbot that <em>proves</em> its answers.</h1>
+        <h1 class="reveal">PageCite: a PDF chatbot that <em>proves</em> its answers</h1>
         <p class="case-lead reveal">Upload a PDF, ask a question, and get a short answer with the exact quote and page it came from. If the quote can’t be found word for word on that page, PageCite says “Not found” instead of guessing.</p>
         <div class="case-actions reveal">
           <a class="button button-primary" href="https://chat-from-pdf.streamlit.app/" target="_blank" rel="noreferrer">Try the live demo <span aria-hidden="true">↗</span></a>
@@ -85,18 +85,18 @@
 
       <article class="case-body page-shell">
         <section class="case-section reveal" id="problem" aria-labelledby="problem-title">
-          <p class="eyebrow"><span>[01]</span> Problem</p>
+          <p class="eyebrow"><span>01</span> Problem</p>
           <div>
-            <h2 id="problem-title">PDF chatbots <em>invent</em> answers and citations.</h2>
+            <h2 id="problem-title">PDF chatbots <em>invent</em> answers and citations</h2>
             <p>Ask a typical “chat with your PDF” tool something the document doesn’t cover and it often answers anyway, sometimes with a citation that looks real but doesn’t match the page. When the PDF is the source of truth, a confident wrong answer with a convincing citation is worse than no answer.</p>
             <p>The goal for PageCite: every answer must come with proof the reader can check, and when there is no proof, the app should say so.</p>
           </div>
         </section>
 
         <section class="case-section reveal" id="approach" aria-labelledby="approach-title">
-          <p class="eyebrow"><span>[02]</span> Approach</p>
+          <p class="eyebrow"><span>02</span> Approach</p>
           <div>
-            <h2 id="approach-title">Retrieve, answer, then <em>verify.</em></h2>
+            <h2 id="approach-title">Retrieve, answer, then <em>verify</em></h2>
             <p>A standard RAG pipeline with one extra step at the end: nothing reaches the user until its quotes have been checked against the PDF.</p>
             <figure class="pipeline-figure">
               <ol class="pipeline" aria-label="PageCite pipeline">
@@ -117,9 +117,9 @@
         </section>
 
         <section class="case-section reveal" id="evaluation" aria-labelledby="evaluation-title">
-          <p class="eyebrow"><span>[03]</span> Evaluation</p>
+          <p class="eyebrow"><span>03</span> Evaluation</p>
           <div>
-            <h2 id="evaluation-title">Measured, <em>not guessed.</em></h2>
+            <h2 id="evaluation-title">Measured, <em>not guessed</em></h2>
             <h3>How the labelled set was built</h3>
             <p>I wrote 27 labelled questions for a 13-page handbook (26 passages) generated by a script in the repo. The questions cover five types: factual, paraphrase, exact term, multi-page, and unanswerable. Each question lists the facts a correct answer must contain and the page it should cite, and a test checks that every labelled quote still appears on its expected page.</p>
             <h3>What counted as a hallucination</h3>
@@ -144,9 +144,9 @@
         </section>
 
         <section class="case-section reveal" id="engineering" aria-labelledby="engineering-title">
-          <p class="eyebrow"><span>[04]</span> Engineering</p>
+          <p class="eyebrow"><span>04</span> Engineering</p>
           <div>
-            <h2 id="engineering-title">Built to <em>run</em>, not just demo.</h2>
+            <h2 id="engineering-title">Built to <em>run</em>, not just demo</h2>
             <ul class="case-list">
               <li><strong>FastAPI service.</strong> The same pipeline behind <code>POST /upload</code> and <code>POST /ask</code>, alongside the Streamlit app.</li>
               <li><strong>Docker image.</strong> A Dockerfile for the API, with a Docker build check in CI.</li>
@@ -158,9 +158,9 @@
         </section>
 
         <section class="case-section reveal" id="limitations" aria-labelledby="limitations-title">
-          <p class="eyebrow"><span>[05]</span> Trade-offs</p>
+          <p class="eyebrow"><span>05</span> Trade-offs</p>
           <div>
-            <h2 id="limitations-title">Trade-offs <em>and</em> limitations.</h2>
+            <h2 id="limitations-title">Trade-offs <em>and</em> limitations</h2>
             <ul class="case-list">
               <li><strong>Text only.</strong> Scanned or image-only pages need OCR first and are skipped. Tables, formulas and multi-column layouts may extract poorly.</li>
               <li><strong>Narrow context.</strong> Each answer uses the 4 most relevant passages, so broad questions like “summarise the whole PDF” work poorly.</li>
@@ -172,9 +172,9 @@
         </section>
 
         <section class="case-section reveal" id="next" aria-labelledby="next-title">
-          <p class="eyebrow"><span>[06]</span> Next</p>
+          <p class="eyebrow"><span>06</span> Next</p>
           <div>
-            <h2 id="next-title">What I’d <em>improve</em> next.</h2>
+            <h2 id="next-title">What I’d <em>improve</em> next</h2>
             <ol class="case-list numbered">
               <li><strong>Hybrid retrieval:</strong> BM25 keyword search plus vector search with reciprocal rank fusion, to fix exact-code misses like SEC-09.</li>
               <li><strong>Follow-up questions</strong> using recent chat history.</li>
@@ -185,9 +185,9 @@
         </section>
 
         <section class="case-section reveal" id="links" aria-labelledby="links-title">
-          <p class="eyebrow"><span>[07]</span> Links</p>
+          <p class="eyebrow"><span>07</span> Links</p>
           <div>
-            <h2 id="links-title">See it <em>yourself.</em></h2>
+            <h2 id="links-title">See it <em>yourself</em></h2>
             <div class="case-links">
               <a href="https://chat-from-pdf.streamlit.app/" target="_blank" rel="noreferrer">Live demo <span>↗</span></a>
               <a href="https://github.com/itsutsaw/pdf-qa-assistant" target="_blank" rel="noreferrer">GitHub repository <span>↗</span></a>

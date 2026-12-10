@@ -7,12 +7,6 @@
  * the site simply doesn't show them until you add real content.
  */
 window.portfolioData = {
-  // Skills shown in the scrolling ticker under the hero.
-  ticker: [
-    "Python", "LangChain", "FAISS", "RAG", "LLM APIs (Gemini)", "FastAPI", "Docker", "Streamlit",
-    "Next.js", "TypeScript", "Kotlin", "Jetpack Compose", "Firebase", "C++",
-  ],
-
   expertise: [
     {
       number: "01",
@@ -300,7 +294,7 @@ window.portfolioData = {
 
   skillGroups: [
     { title: "AI / LLM", items: ["Python", "LangChain", "RAG", "FAISS", "LLM APIs (Gemini)", "Evaluation", "Multi-agent systems"] },
-    { title: "Backend & deployment", items: ["FastAPI", "REST APIs", "Docker", "SQL", "CI", "Vercel"] },
+    { title: "Backend & deployment", items: ["FastAPI", "Streamlit", "REST APIs", "Docker", "SQL", "CI", "Vercel"] },
     { title: "Web", items: ["Next.js", "React", "TypeScript"] },
     { title: "Mobile", items: ["Kotlin", "Jetpack Compose", "Java", "Firebase", "Android Studio"] },
     { title: "Systems", items: ["C++", "C", "TCP/IP", "Socket programming", "Non-blocking I/O", "Concurrency", "Linux"] },
