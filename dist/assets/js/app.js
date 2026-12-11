@@ -318,7 +318,7 @@
       width = rect.width; height = rect.height;
       canvas.width = width * dpr; canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(70, Math.max(26, (width * height) / 21000)));
+      const count = Math.round(Math.min(70, Math.max(26, (width * height) / 18000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
