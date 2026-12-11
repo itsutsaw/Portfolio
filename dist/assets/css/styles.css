@@ -741,3 +741,8 @@ em { font-style: italic; }
 .demo-out.no { color: #ff8a5c; }
 .case-demo figcaption { padding: 14px 24px 18px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-family: var(--font-mono); font-size: 12px; color: var(--terminal-muted); --c-fg: var(--terminal-ink); }
 .case-demo figcaption .inline-link { color: var(--terminal-ink); }
+
+/* Hero buttons: same lift + offset-shadow hover as elsewhere, just a little softer. */
+.hero-actions .button-primary:hover { transform: translateY(-1px); box-shadow: 4px 4px 0 var(--accent); }
+.hero-actions .button-accent:hover { transform: translateY(-1px); box-shadow: 4px 4px 0 var(--ink); }
+.hero-actions .button:hover span { transform: translateX(2px); }
