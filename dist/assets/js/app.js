@@ -374,7 +374,7 @@
         if (d < 90 && d > 0) { n.x += (dx / d) * 0.6; n.y += (dy / d) * 0.6; }
         if (n.down > 0) n.down -= 1;
       });
-      if (Math.random() < 0.012) {
+      if (Math.random() < 0.007) {
         const victim = nodes[Math.floor(Math.random() * nodes.length)];
         if (victim && !victim.hub) victim.down = 160;
       }
