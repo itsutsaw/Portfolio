@@ -286,8 +286,8 @@
       const text = lines[line];
       char += deleting ? -1 : 1;
       el.textContent = text.slice(0, char);
-      let delay = deleting ? 22 : 55 + Math.random() * 60;
-      if (!deleting && char === text.length) { deleting = true; delay = 2200; }
+      let delay = deleting ? 28 : 70 + Math.random() * 50;
+      if (!deleting && char === text.length) { deleting = true; delay = 3200; }
       else if (deleting && char === 0) { deleting = false; line = (line + 1) % lines.length; delay = 400; }
       setTimeout(tick, delay);
     };
@@ -318,12 +318,12 @@
       width = rect.width; height = rect.height;
       canvas.width = width * dpr; canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(70, Math.max(26, (width * height) / 16000)));
+      const count = Math.round(Math.min(70, Math.max(26, (width * height) / 21000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
+        vx: (Math.random() - 0.5) * 0.15,
+        vy: (Math.random() - 0.5) * 0.15,
         r: 1.4 + Math.random() * 2.2,
         down: 0,
         hub: Math.random() < 0.12,
@@ -371,10 +371,10 @@
         if (n.x < -20) n.x = width + 20; if (n.x > width + 20) n.x = -20;
         if (n.y < -20) n.y = height + 20; if (n.y > height + 20) n.y = -20;
         const dx = n.x - pointer.x; const dy = n.y - pointer.y; const d = Math.hypot(dx, dy);
-        if (d < 90 && d > 0) { n.x += (dx / d) * 0.6; n.y += (dy / d) * 0.6; }
+        if (d < 90 && d > 0) { n.x += (dx / d) * 0.3; n.y += (dy / d) * 0.3; }
         if (n.down > 0) n.down -= 1;
       });
-      if (Math.random() < 0.007) {
+      if (Math.random() < 0.004) {
         const victim = nodes[Math.floor(Math.random() * nodes.length)];
         if (victim && !victim.hub) victim.down = 160;
       }
