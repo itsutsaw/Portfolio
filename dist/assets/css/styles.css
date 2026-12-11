@@ -122,7 +122,6 @@ em { font-style: italic; }
 .site-nav { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
 .site-nav a { position: relative; padding: 8px 12px; border-radius: 999px; color: var(--muted); transition: color .2s ease, background-color .2s ease; }
 .site-nav a:hover, .site-nav a.active { color: var(--ink); background: var(--surface-2); }
-.nav-no { margin-right: 6px; font-family: var(--font-mono); font-size: 10.5px; color: var(--accent-ink); vertical-align: 1px; }
 .site-nav .nav-contact { margin-left: 8px; color: var(--on-accent); background: var(--accent); font-weight: 600; }
 .site-nav .nav-contact:hover { color: var(--on-accent); background: var(--accent); transform: translateY(-1px); box-shadow: 0 8px 18px -10px var(--accent); }
 .nav-tools { display: flex; align-items: center; gap: 8px; }
